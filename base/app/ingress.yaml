@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+
+metadata:
+  name: tracing-app
+
+spec:
+  ingressClassName: nginx
+
+  rules:
+    - host: tracing.local
+
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+
+            backend:
+              service:
+                name: tracing-app
+                port:
+                  number: 3000

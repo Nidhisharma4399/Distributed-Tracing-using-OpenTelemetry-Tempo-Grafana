@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: tracing
+
+resources:
+  - namespace.yaml
+
+# tempo
+  - tempo/config.yaml
+  - tempo/deployment.yaml
+  - tempo/service.yaml
+  - tempo/ingress.yaml
+
+# otel-collector
+  - otel-collector/config.yaml
+  - otel-collector/deployment.yaml
+  - otel-collector/service.yaml
+  - otel-collector/ingress.yaml
+
+# grafana
+  - grafana/datasource.yaml
+  - grafana/deployment.yaml
+  - grafana/service.yaml
+  - grafana/ingress.yaml
+
+# app
+  - app/deployment.yaml
+  - app/service.yaml
+  - app/ingress.yaml

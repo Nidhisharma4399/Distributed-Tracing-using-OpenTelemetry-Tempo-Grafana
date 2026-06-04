@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tracing-app
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: tracing-app
+
+  template:
+    metadata:
+      labels:
+        app: tracing-app
+
+    spec:
+      containers:
+        - name: app
+          image: tracing:v1
+
+          imagePullPolicy: Never
+          
+          env:
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://otel-collector:4317
+
+            - name: OTEL_EXPORTER_OTLP_PROTOCOL
+              value: grpc
+
+            - name: OTEL_SERVICE_NAME
+              value: tracing-app
+          
+          ports:
+            - containerPort: 3000
